@@ -1,0 +1,45 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Extensions build artifacts（ビルド成果物は除外、ソースコードは含める）
+extensions/**/dist/
+extensions/**/node_modules/
+extensions/**/*.tsbuildinfo
+
+# Snapshots（古いスナップショットは除外、最新は保持）
+snapshots/snapshot-*.yaml
+!snapshots/snapshot-latest.yaml
+!snapshots/README.md
+
+# Temporary files
+tmp/
+temp/
+*.tmp

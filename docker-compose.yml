@@ -1,0 +1,82 @@
+services:
+  directus:
+    image: directus/directus:latest
+    container_name: directus_sfa
+    restart: always
+    ports:
+      - "8056:8055"
+    environment:
+      KEY: 'sfa-secret-key-change-this'
+      SECRET: 'sfa-secret-change-this'
+      ADMIN_EMAIL: 'admin@example.com'
+      ADMIN_PASSWORD: 'password'
+      DB_CLIENT: 'pg'
+      DB_HOST: 'db'
+      DB_PORT: '5432'
+      DB_DATABASE: 'directus_sfa'
+      DB_USER: 'directus'
+      DB_PASSWORD: 'directus_password'
+      PUBLIC_ROLE: '' # 認証必須（SFAなので公開アクセスなし）
+      # Visual Editor用の設定
+      CONTENT_SECURITY_POLICY_DIRECTIVES__FRAME_SRC: "'self' http://nextjs:3000 http://localhost:3000"
+      CACHE_AUTO_PURGE: 'true'
+      # Extensions用の設定
+      EXTENSIONS_AUTO_RELOAD: 'true'
+    volumes:
+      # Extensions（拡張機能）をマウント
+      - ./extensions:/directus/extensions
+      # Snapshots（スキーマスナップショット）をマウント
+      - ./snapshots:/directus/snapshots
+    depends_on:
+      - db
+    networks:
+      - directus-network
+
+  db:
+    image: postgres:15
+    container_name: directus_sfa_db
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: 'directus_sfa'
+      POSTGRES_USER: 'directus'
+      POSTGRES_PASSWORD: 'directus_password'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - directus-network
+
+  nextjs:
+    build:
+      context: ./websites
+      dockerfile: Dockerfile
+    container_name: nextjs_agent_site
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # Docker内部ネットワークでDirectusに接続
+      NEXT_PUBLIC_DIRECTUS_URL: 'http://directus:8055'
+      # ブラウザからアクセスする際のURL
+      NEXT_PUBLIC_DIRECTUS_EXTERNAL_URL: 'http://localhost:8056'
+      # Admin認証情報（APIルート用）
+      DIRECTUS_ADMIN_EMAIL: 'admin@example.com'
+      DIRECTUS_ADMIN_PASSWORD: 'password'
+    volumes:
+      # ソースコードをマウント（開発時のホットリロード用）
+      - ./websites:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - directus
+    networks:
+      - directus-network
+
+networks:
+  directus-network:
+    driver: bridge
+
+volumes:
+  db_data:
+

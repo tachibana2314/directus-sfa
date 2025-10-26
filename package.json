@@ -1,0 +1,49 @@
+{
+  "name": "directus-recruiting-sfa",
+  "version": "1.0.0",
+  "description": "人材紹介業向けSFAシステム（Directusベース）",
+  "scripts": {
+    "setup:sfa": "node scripts/setup/setup-sfa.js",
+    "setup:website": "node scripts/setup/setup-website.js",
+    "setup:permissions": "node scripts/setup/setup-public-permissions.js",
+    "setup:all": "npm run setup:sfa && npm run setup:website && npm run setup:permissions",
+    "organize:sfa": "node scripts/setup/reorganize-sfa-groups.js",
+    "seed:sfa": "node scripts/seed/seed-sfa.js",
+    "seed:website": "node scripts/seed/seed-website.js",
+    "seed:all": "npm run seed:sfa && npm run seed:website",
+    "preview:enable": "node scripts/setup/enable-preview.js",
+    "preview:serve": "npx serve preview -p 8057",
+    "setup:visual-editor": "node scripts/setup/setup-visual-editor.js",
+    "update:layouts": "node scripts/maintenance/update-layouts.js",
+    "update:candidates": "node scripts/setup/enhance-candidates.js && node scripts/maintenance/update-candidate-data.js",
+    "verify:relations": "node scripts/maintenance/update-sales-process-relations.js",
+    "cleanup:organize": "node scripts/maintenance/cleanup-and-organize.js",
+    "start": "docker compose up -d",
+    "stop": "docker compose down",
+    "restart": "docker compose restart",
+    "logs": "docker compose logs -f",
+    "logs:directus": "docker compose logs -f directus",
+    "logs:nextjs": "docker compose logs -f nextjs",
+    "build": "docker compose build",
+    "build:nextjs": "docker compose build nextjs",
+    "clean": "docker compose down -v",
+    "schema:snapshot": "docker compose exec directus npx directus schema snapshot /directus/snapshots/snapshot-$(date +%Y%m%d-%H%M%S).yaml",
+    "schema:snapshot:latest": "docker compose exec directus npx directus schema snapshot /directus/snapshots/snapshot-latest.yaml",
+    "schema:apply": "docker compose exec directus npx directus schema apply /directus/snapshots/snapshot-latest.yaml",
+    "schema:diff": "docker compose exec directus npx directus schema diff /directus/snapshots/snapshot-latest.yaml",
+    "extensions:create": "npx create-directus-extension@latest",
+    "extensions:list": "ls -la extensions/",
+    "docs:role-setup": "cat docs/NEXTJS_ROLE_SETUP.md"
+  },
+  "keywords": [
+    "directus",
+    "sfa",
+    "recruiting",
+    "crm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@directus/sdk": "^20.1.0"
+  }
+}

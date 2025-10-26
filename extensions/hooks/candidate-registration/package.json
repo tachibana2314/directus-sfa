@@ -1,0 +1,25 @@
+{
+  "name": "directus-extension-candidate-registration",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web form candidate registration hook with auto task creation",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-custom-hook"
+  ],
+  "directus:extension": {
+    "type": "hook",
+    "path": "dist/index.js",
+    "source": "index.ts",
+    "host": "^11.0.0"
+  },
+  "scripts": {
+    "build": "directus-extension build"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^12.0.0",
+    "typescript": "^5.0.0"
+  }
+}
+
